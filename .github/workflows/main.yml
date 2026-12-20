@@ -1,0 +1,52 @@
+name: build
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v' ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      
+name: Checkout
+      uses: actions/checkout@v4
+
+      
+name: Java 25
+      uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: '25'
+
+      
+name: Gradle
+      uses: gradle/actions/setup-gradle@v4
+      with:
+        gradle-version: current
+
+      
+name: Build
+      run: gradle build --no-daemon
+
+      
+name: JAR als Artifact hochladen
+      uses: actions/upload-artifact@v4
+      with:
+        name: csping-jar
+        path: build/libs/
+.jar
+          if-no-files-found: error
+
+      
+name: GitHub Release (nur bei Tags wie v1.0.0)
+      if: startsWith(github.ref, 'refs/tags/v')
+      uses: softprops/action-gh-release@v2
+      with:
+        files: build/libs/*.jar
