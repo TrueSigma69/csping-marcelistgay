@@ -1,0 +1,8 @@
+{
+  "name": "csping-relay",
+  "version": "1.0.0",
+  "description": "Minimaler WebSocket-Relay fuer die CS-Ping-Mod",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "ws": "^8.18.0" }
+}

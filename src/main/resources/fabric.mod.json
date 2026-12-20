@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "csping",
+  "version": "${version}",
+  "name": "CS Ping",
+  "description": "Mittelklick-Ping wie in CS: Marker in Blickrichtung, Doppelklick = Alarm. Optionaler Freunde-Sync ueber einen Raum-Code (ohne Server-Mod).",
+  "authors": [ "Du" ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [ "de.csping.CsPingClient" ],
+    "modmenu": [ "de.csping.CsPingModMenu" ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": "26.1.x",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}
